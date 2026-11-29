@@ -159,28 +159,61 @@ body.dark-mode .wp-legend i.g{background:#30363d;}
 .pt-dot{width:6px;height:6px;border-radius:50%;display:none;flex-shrink:0;}
 
 /* ── PDF REPORT ── */
-#pdf-report{display:none;font-family:Arial,Helvetica,sans-serif;background:#fff;}
-#pdf-report, #pdf-report *{color:#111 !important;background-color:transparent;}
-#pdf-report h1{font-size:18px;margin:0 0 2px;color:#0f1f3d !important;}
-#pdf-report h2{page-break-after:avoid;font-size:13px;color:#0f1f3d !important;border-bottom:1px solid #bbb;padding-bottom:3px;margin:14px 0 6px;}
-#pdf-report .sub{font-size:10px;color:#555 !important;margin:4px 0;}
-#pdf-report table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:4px;}
-#pdf-report th,#pdf-report td{border:1px solid #ddd;padding:3px 4px;text-align:center;}
-#pdf-report th{background:#f2f0eb !important;font-weight:700;}
-#pdf-report td.l,#pdf-report th.l{text-align:left;}
+#pdf-report{display:none;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;}
+#pdf-report, #pdf-report *{color:#1b2535 !important;background-color:transparent;box-sizing:border-box;}
+#pdf-report .hdr{background:linear-gradient(135deg,#0f1f3d 0%,#1a3a5c 60%,#1a6b72 100%) !important;border-radius:14px;padding:18px 20px;margin-bottom:12px;position:relative;overflow:hidden;}
+#pdf-report .hdr *{color:#fff !important;}
+#pdf-report .hdr .eyebrow{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:#e8c96d !important;font-weight:700;}
+#pdf-report .hdr h1{font-size:22px;margin:4px 0 6px;font-weight:800;letter-spacing:.3px;}
+#pdf-report .hdr .meta{font-size:10.5px;opacity:.85;}
+#pdf-report .hdr .gen{position:absolute;right:18px;top:18px;font-size:9px;opacity:.7;text-align:right;}
+#pdf-report .rule{height:3px;border-radius:3px;background:linear-gradient(90deg,#c8a84b,#e8c96d,#1a6b72) !important;margin:0 0 14px;}
+#pdf-report .sec{margin:16px 0 8px;display:flex;align-items:center;gap:8px;page-break-after:avoid;}
+#pdf-report .sec .bar{width:4px;height:16px;border-radius:2px;background:#1a6b72 !important;}
+#pdf-report .sec h2{font-size:12.5px;margin:0;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#0f1f3d !important;}
+#pdf-report .sec .note{margin-left:auto;font-size:9px;color:#6b7a8d !important;}
+#pdf-report .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+#pdf-report .kpi{border:1px solid #e3e8ef;border-radius:12px;padding:10px 12px;background:#fbfcfd !important;page-break-inside:avoid;}
+#pdf-report .kpi .k{font-size:8.5px;text-transform:uppercase;letter-spacing:1.2px;color:#6b7a8d !important;font-weight:700;}
+#pdf-report .kpi .v{font-size:20px;font-weight:800;color:#0f1f3d !important;margin:2px 0 4px;}
+#pdf-report .kpi .v.teal{color:#1a6b72 !important;}
+#pdf-report .kpi .v.gold{color:#b8912a !important;}
+#pdf-report .track{height:5px;border-radius:99px;background:#e6ebf1 !important;overflow:hidden;}
+#pdf-report .fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#1a6b72,#22919b) !important;}
+#pdf-report table{width:100%;border-collapse:separate;border-spacing:0;font-size:10px;border:1px solid #e3e8ef;border-radius:12px;overflow:hidden;}
+#pdf-report thead th{background:#0f1f3d !important;color:#fff !important;font-weight:700;font-size:9px;letter-spacing:.8px;text-transform:uppercase;padding:7px 4px;text-align:center;}
+#pdf-report td{padding:6px 4px;text-align:center;border-top:1px solid #eef1f5;}
+#pdf-report tbody tr:nth-child(even) td{background:#f7f9fb !important;}
 #pdf-report tr{page-break-inside:avoid;}
-#pdf-report .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;}
-#pdf-report .card2{border:1px solid #ccc;border-radius:6px;padding:6px 4px;text-align:center;font-size:9px;color:#555 !important;}
-#pdf-report .card2 b{display:block;font-size:13px;color:#0f1f3d !important;}
-#pdf-report .pc{display:inline-block;min-width:18px;padding:1px 3px;border-radius:3px;font-weight:700;font-size:10px;}
-#pdf-report .pc.done{background:#1a6b72 !important;color:#fff !important;}
-#pdf-report .pc.nosunnah{background:#e67e22 !important;color:#fff !important;}
-#pdf-report .pc.late{background:#c0392b !important;color:#fff !important;}
-#pdf-report .pc.miss{background:#e5e0d5 !important;color:#666 !important;}
-#pdf-report .legend{font-size:9px;color:#555 !important;margin-top:4px;}
+#pdf-report td.l,#pdf-report th.l{text-align:left;padding-left:10px;}
+#pdf-report td.dt{font-weight:700;color:#0f1f3d !important;}
+#pdf-report td.dt small{font-weight:400;color:#6b7a8d !important;margin-left:4px;}
+#pdf-report .pill{display:inline-block;min-width:26px;padding:3px 6px;border-radius:99px;font-weight:800;font-size:9.5px;}
+#pdf-report .pill.done{background:#1a6b72 !important;color:#fff !important;}
+#pdf-report .pill.nosunnah{background:#fde7cf !important;color:#b35a10 !important;}
+#pdf-report .pill.late{background:#fbe0dd !important;color:#b3261e !important;}
+#pdf-report .pill.miss{background:#eef1f5 !important;color:#9aa5b4 !important;}
+#pdf-report .fardc{font-weight:800;color:#0f1f3d !important;}
+#pdf-report .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:8.5px;color:#6b7a8d !important;margin-top:7px;}
+#pdf-report .legend span{display:inline-flex;align-items:center;gap:4px;}
+#pdf-report .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+#pdf-report .qgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+#pdf-report .qc{border:1px solid #e3e8ef;border-radius:12px;padding:9px 8px;text-align:center;page-break-inside:avoid;}
+#pdf-report .qc .p{font-size:9.5px;font-weight:800;color:#0f1f3d !important;text-transform:uppercase;letter-spacing:.8px;}
+#pdf-report .qc .big{font-size:17px;font-weight:800;color:#1a6b72 !important;margin:4px 0 0;}
+#pdf-report .qc .s{font-size:8.5px;color:#6b7a8d !important;}
+#pdf-report .owed{display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:#0f1f3d !important;border-radius:12px;padding:10px 14px;}
+#pdf-report .owed *{color:#fff !important;}
+#pdf-report .owed .o{font-size:8.5px;text-transform:uppercase;letter-spacing:1.2px;opacity:.75;}
+#pdf-report .owed .ov{font-size:15px;font-weight:800;color:#e8c96d !important;}
+#pdf-report .fasts{display:flex;flex-wrap:wrap;gap:8px;}
+#pdf-report .fchip{border:1px solid #cfe5e6;background:#f0f8f8 !important;border-radius:99px;padding:6px 14px;font-size:10px;font-weight:700;color:#1a6b72 !important;}
+#pdf-report .empty{font-size:10px;color:#6b7a8d !important;padding:10px 12px;border:1px dashed #cfd6e0;border-radius:12px;}
+#pdf-report .foot{margin-top:16px;padding-top:8px;border-top:1px solid #e3e8ef;font-size:8.5px;color:#8a96a6 !important;display:flex;justify-content:space-between;}
 @media print{
   html,body{background:#fff !important;}
-  body *{visibility:hidden !important;}
+  body > *:not(#pdf-report){display:none !important;}
+  body{height:auto !important;overflow:visible !important;}
   #pdf-report, #pdf-report *{visibility:visible !important;}
   #pdf-report{display:block !important;position:absolute;left:0;top:0;width:100%;padding:0;}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
@@ -886,15 +919,14 @@ function pdfGet(dk,key,def){
 function generatePdfReport(){
   const r=pdfRangeDates(); if(r.error){ alert(r.error); return; }
   const PN=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
-  const sunnahPrayers=PN.filter(p=>!NO_SUNNAH.includes(p));
   const days=[]; for(let i=0;i<r.n;i++){ const d=new Date(r.start); d.setDate(d.getDate()+i); days.push({d,dk:dateKey(d)}); }
-  const fmtD=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const fmtD=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+  const wd=d=>d.toLocaleDateString('en-GB',{weekday:'short'});
   const L={done:'✓',nosunnah:'✓*',late:'L',miss:'✗'};
 
-  let fardDone=0, onTime=0, sunnahDone=0, sunnahElig=0, complete=0, dhikrTotal=0;
-  const dhikrPeriod={}, qadaPeriod={}; PN.forEach(p=>qadaPeriod[p]=0);
-  const salahRows=[], dhikrRows=[], healthRows=[], fasts=[];
-  let waterTotal=0, coffeeTotal=0, teaTotal=0; const screenVals=[];
+  let fardDone=0, onTime=0, sunnahDone=0, sunnahElig=0, complete=0;
+  const qadaPeriod={}; PN.forEach(p=>qadaPeriod[p]=0);
+  const salahRows=[], fasts=[];
 
   days.forEach(({d,dk})=>{
     const sd=pdfGet(dk,'salahData',{});
@@ -909,63 +941,64 @@ function generatePdfReport(){
     });
     if(fd===5) complete++;
     salahRows.push({d,cls,fd});
-
-    const dh=pdfGet(dk,'dhikr',{}); let dayD=0;
-    TASBEEH_LIST.forEach(t=>{ const n=+dh[t.key]||0; dayD+=n; dhikrPeriod[t.key]=(dhikrPeriod[t.key]||0)+n; });
-    dhikrTotal+=dayD; dhikrRows.push({d,dayD});
-
     const tq=pdfGet(dk,'todayQada',{}); PN.forEach(p=>{ qadaPeriod[p]+=(+tq[p]||0); });
-
     const fm=pdfGet(dk,'fast_mon',false)===true, ft=pdfGet(dk,'fast_thu',false)===true;
-    if(fm||ft) fasts.push({d,label:(fm&&ft)?'Mon & Thu fast':fm?'Mon fast':'Thu fast'});
-
-    const water=Math.min(7,+pdfGet(dk,'water',0)||0)*500;
-    const cf=+pdfGet(dk,'caffeine',0)||0, te=+pdfGet(dk,'tea',0)||0;
-    const sc=pdfGet(dk,'screenTime',null);
-    waterTotal+=water; coffeeTotal+=cf; teaTotal+=te; if(sc!==null) screenVals.push(+sc);
-    healthRows.push({d,water,cf,te,sc});
+    if(fm||ft) fasts.push({d,label:(fm&&ft)?'Mon & Thu':fm?'Monday':'Thursday'});
   });
 
   const nDays=days.length, slots=nDays*5;
-  const consistency=slots?Math.round(fardDone/slots*100):0;
-  const onTimePct=fardDone?Math.round(onTime/fardDone*100):0;
-  const sunnahPct=sunnahElig?Math.round(sunnahDone/sunnahElig*100):0;
+  const pct=(a,b)=>b?Math.round(a/b*100):0;
+  const consistency=pct(fardDone,slots), onTimePct=pct(onTime,fardDone), sunnahPct=pct(sunnahDone,sunnahElig);
   const madePeriod=PN.reduce((a,p)=>a+qadaPeriod[p],0);
   const madeAll=getTotalMadeUp(), owed=getTotalQada(), remaining=Math.max(0,owed-madeAll);
   const madeByPrayer=gLoad('qadaMadeUp',{});
-  const avgWater=Math.round(waterTotal/nDays);
-  const avgScreen=screenVals.length?(screenVals.reduce((a,b)=>a+b,0)/screenVals.length).toFixed(1):'–';
-  const rangeLabel={week:'Last 7 days',month:'This month (to date)',custom:'Custom range'}[pdfRange];
+  const rangeLabel={week:'Last 7 days',month:'This month to date',custom:'Custom range'}[pdfRange];
+  const rangeText=`${fmtD(r.start)} ${r.start.getFullYear()} – ${fmtD(r.end)} ${r.end.getFullYear()}`;
 
   let H='';
-  H+=`<h1>Worship &amp; Health Report</h1>`;
-  H+=`<div class="sub">Shihab · ${fmtD(r.start)} ${r.start.getFullYear()} – ${fmtD(r.end)} ${r.end.getFullYear()} · ${rangeLabel}</div>`;
-  H+=`<div class="sub">Generated ${new Date().toLocaleDateString('en-GB')}</div>`;
+  H+=`<div class="hdr">
+        <div class="eyebrow">Islamic Daily Planner</div>
+        <h1>Worship Report</h1>
+        <div class="meta">Shihab · ${rangeText} · ${rangeLabel}</div>
+        <div class="gen">Generated<br>${new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</div>
+      </div>
+      <div class="rule"></div>`;
 
-  const cards=[['Consistency',consistency+'%'],['Complete days',complete+' / '+nDays],['On time',onTimePct+'%'],['Sunnah',sunnahPct+'%'],
-               ['Tasbeeh',dhikrTotal.toLocaleString()],['Qada made',madePeriod],['Fasts',fasts.length],['Avg water / day',avgWater.toLocaleString()+' ml']];
-  H+=`<div class="cards">${cards.map(([a,b])=>`<div class="card2"><b>${b}</b>${a}</div>`).join('')}</div>`;
+  const kpi=(k,v,cls,bar)=>`<div class="kpi"><div class="k">${k}</div><div class="v ${cls||''}">${v}</div>${bar!==undefined?`<div class="track"><div class="fill" style="width:${Math.min(100,bar)}%"></div></div>`:''}</div>`;
+  H+=`<div class="sec"><span class="bar"></span><h2>Summary</h2><span class="note">${nDays} day${nDays>1?'s':''}</span></div>`;
+  H+=`<div class="grid6">
+        ${kpi('Consistency',consistency+'%','teal',consistency)}
+        ${kpi('Complete days',complete+' / '+nDays,'',pct(complete,nDays))}
+        ${kpi('On time',onTimePct+'%','teal',onTimePct)}
+        ${kpi('Sunnah',sunnahPct+'%','teal',sunnahPct)}
+        ${kpi('Qada made',madePeriod.toLocaleString(),'gold')}
+        ${kpi('Fasts',fasts.length,'')}
+      </div>`;
 
-  H+=`<h2>Salah</h2><table><tr><th class="l">Date</th>${PN.map(p=>`<th>${p}</th>`).join('')}<th>Fard</th></tr>`;
-  salahRows.forEach(x=>{ H+=`<tr><td class="l">${fmtD(x.d)}</td>${PN.map(p=>`<td><span class="pc ${x.cls[p]}">${L[x.cls[p]]}</span></td>`).join('')}<td>${x.fd}/5</td></tr>`; });
-  H+=`</table><div class="legend">✓ on time + sunnah &nbsp;·&nbsp; ✓* on time, no sunnah &nbsp;·&nbsp; L prayed late &nbsp;·&nbsp; ✗ missed. Asr has no sunnah.</div>`;
+  H+=`<div class="sec"><span class="bar"></span><h2>Salah</h2><span class="note">Fard · Sunnah · On time</span></div>`;
+  H+=`<table><thead><tr><th class="l" style="width:22%">Date</th>${PN.map(p=>`<th>${p}</th>`).join('')}<th>Fard</th></tr></thead><tbody>`;
+  salahRows.forEach(x=>{
+    H+=`<tr><td class="l dt">${wd(x.d)} <small>${fmtD(x.d)}</small></td>${PN.map(p=>`<td><span class="pill ${x.cls[p]}">${L[x.cls[p]]}</span></td>`).join('')}<td class="fardc">${x.fd}/5</td></tr>`;
+  });
+  H+=`</tbody></table>`;
+  H+=`<div class="legend">
+        <span><i class="dot" style="background:#1a6b72"></i>On time + sunnah</span>
+        <span><i class="dot" style="background:#e67e22"></i>✓* On time, no sunnah</span>
+        <span><i class="dot" style="background:#c0392b"></i>L Prayed late</span>
+        <span><i class="dot" style="background:#c9d1dc"></i>✗ Missed</span>
+        <span>Asr has no sunnah</span>
+      </div>`;
 
-  H+=`<h2>Qada</h2><table><tr><th class="l">Prayer</th><th>Made in period</th><th>Made so far</th></tr>`;
-  PN.forEach(p=>{ H+=`<tr><td class="l">${p}</td><td>${qadaPeriod[p]}</td><td>${(madeByPrayer[p]||0).toLocaleString()}</td></tr>`; });
-  H+=`</table><div class="sub">Total owed: ${owed.toLocaleString()} · Made up: ${madeAll.toLocaleString()} · Remaining: ${remaining.toLocaleString()}</div>`;
+  H+=`<div class="sec"><span class="bar"></span><h2>Qada</h2><span class="note">Made in period</span></div>`;
+  H+=`<div class="qgrid">${PN.map(p=>`<div class="qc"><div class="p">${p}</div><div class="big">${qadaPeriod[p]}</div><div class="s">${(madeByPrayer[p]||0).toLocaleString()} made so far</div></div>`).join('')}</div>`;
+  H+=`<div class="owed"><div><div class="o">Total owed</div><div class="ov">${owed.toLocaleString()}</div></div><div><div class="o">Made up</div><div class="ov">${madeAll.toLocaleString()}</div></div><div><div class="o">Remaining</div><div class="ov">${remaining.toLocaleString()}</div></div></div>`;
 
-  H+=`<h2>Fasting (Mon / Thu)</h2>`;
-  if(fasts.length){
-    H+=`<table><tr><th class="l">Date</th><th>Fast</th></tr>${fasts.map(f=>`<tr><td class="l">${fmtD(f.d)}</td><td>${f.label}</td></tr>`).join('')}</table>`;
-  } else H+=`<div class="sub">No fasts marked in this period.</div>`;
+  H+=`<div class="sec"><span class="bar"></span><h2>Fasting</h2><span class="note">Mon &amp; Thu</span></div>`;
+  H+=fasts.length
+    ? `<div class="fasts">${fasts.map(f=>`<span class="fchip">${fmtD(f.d)} · ${f.label}</span>`).join('')}</div>`
+    : `<div class="empty">No fasts marked in this period.</div>`;
 
-  H+=`<h2>Tasbeeh / Dhikr</h2><table><tr><th class="l">Date</th><th>Total count</th></tr>${dhikrRows.map(x=>`<tr><td class="l">${fmtD(x.d)}</td><td>${x.dayD.toLocaleString()}</td></tr>`).join('')}</table>`;
-  H+=`<table style="margin-top:6px;"><tr><th class="l">Dhikr</th><th>Period total</th></tr>${TASBEEH_LIST.filter(t=>(dhikrPeriod[t.key]||0)>0).map(t=>`<tr><td class="l">${t.en}</td><td>${(dhikrPeriod[t.key]||0).toLocaleString()}</td></tr>`).join('')}<tr><th class="l">Total</th><th>${dhikrTotal.toLocaleString()}</th></tr></table>`;
-
-  H+=`<h2>Water, Coffee, Tea &amp; Screen Time</h2><table><tr><th class="l">Date</th><th>Water</th><th>Coffee</th><th>Tea</th><th>Screen limit</th></tr>`;
-  healthRows.forEach(x=>{ H+=`<tr><td class="l">${fmtD(x.d)}</td><td>${x.water.toLocaleString()} ml</td><td>${x.cf}</td><td>${x.te}</td><td>${x.sc===null?'–':x.sc+' hrs'}</td></tr>`; });
-  H+=`</table><div class="sub">Totals: water ${waterTotal.toLocaleString()} ml (avg ${avgWater.toLocaleString()} ml/day) · coffee ${coffeeTotal} · tea ${teaTotal} · average screen limit ${avgScreen}${avgScreen==='–'?'':' hrs'}.</div>`;
-  H+=`<div class="sub">Screen limit is the daily maximum you set in the Health tab, not a measured screen time.</div>`;
+  H+=`<div class="foot"><span>Shihab · Islamic Daily Planner</span><span>May Allah accept our worship</span></div>`;
 
   const rep=document.getElementById('pdf-report');
   rep.innerHTML=H;
