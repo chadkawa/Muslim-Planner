@@ -157,6 +157,35 @@ body.dark-mode .book-fade{background:#161b22;}
 body.dark-mode .wp-legend i.g{background:#30363d;}
 .pt-timer{display:inline-flex;align-items:center;gap:5px;justify-self:end;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.2px;padding:3px 9px;border-radius:999px;white-space:nowrap;min-height:20px;}
 .pt-dot{width:6px;height:6px;border-radius:50%;display:none;flex-shrink:0;}
+
+/* ── PDF REPORT ── */
+#pdf-report{display:none;font-family:Arial,Helvetica,sans-serif;background:#fff;}
+#pdf-report, #pdf-report *{color:#111 !important;background-color:transparent;}
+#pdf-report h1{font-size:18px;margin:0 0 2px;color:#0f1f3d !important;}
+#pdf-report h2{page-break-after:avoid;font-size:13px;color:#0f1f3d !important;border-bottom:1px solid #bbb;padding-bottom:3px;margin:14px 0 6px;}
+#pdf-report .sub{font-size:10px;color:#555 !important;margin:4px 0;}
+#pdf-report table{width:100%;border-collapse:collapse;font-size:10px;margin-bottom:4px;}
+#pdf-report th,#pdf-report td{border:1px solid #ddd;padding:3px 4px;text-align:center;}
+#pdf-report th{background:#f2f0eb !important;font-weight:700;}
+#pdf-report td.l,#pdf-report th.l{text-align:left;}
+#pdf-report tr{page-break-inside:avoid;}
+#pdf-report .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0;}
+#pdf-report .card2{border:1px solid #ccc;border-radius:6px;padding:6px 4px;text-align:center;font-size:9px;color:#555 !important;}
+#pdf-report .card2 b{display:block;font-size:13px;color:#0f1f3d !important;}
+#pdf-report .pc{display:inline-block;min-width:18px;padding:1px 3px;border-radius:3px;font-weight:700;font-size:10px;}
+#pdf-report .pc.done{background:#1a6b72 !important;color:#fff !important;}
+#pdf-report .pc.nosunnah{background:#e67e22 !important;color:#fff !important;}
+#pdf-report .pc.late{background:#c0392b !important;color:#fff !important;}
+#pdf-report .pc.miss{background:#e5e0d5 !important;color:#666 !important;}
+#pdf-report .legend{font-size:9px;color:#555 !important;margin-top:4px;}
+@media print{
+  html,body{background:#fff !important;}
+  body *{visibility:hidden !important;}
+  #pdf-report, #pdf-report *{visibility:visible !important;}
+  #pdf-report{display:block !important;position:absolute;left:0;top:0;width:100%;padding:0;}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  @page{size:A4;margin:9mm;}
+}
 </style>
 </head>
 <body>
@@ -187,6 +216,21 @@ body.dark-mode .wp-legend i.g{background:#30363d;}
       </div>
       <div id="cloud-status" style="font-size:11px;color:var(--muted);"></div>
       <button id="cloud-sync-now-btn" class="btn text-navy" style="display:none;background:var(--cream);border:1px solid var(--border);width:100%;" onclick="cloudSyncNow()">Sync now</button>
+    </div>
+    <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+      <div class="settings-label">🖨️ Export PDF Report</div>
+      <div class="settings-sub">Salah, qada, fasting, tasbeeh, water, coffee/tea and screen limit</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        <button id="pdf-r-week" class="btn" style="border:1px solid var(--border);" onclick="setPdfRange('week')">Week</button>
+        <button id="pdf-r-month" class="btn" style="border:1px solid var(--border);" onclick="setPdfRange('month')">Month</button>
+        <button id="pdf-r-custom" class="btn" style="border:1px solid var(--border);" onclick="setPdfRange('custom')">Custom</button>
+      </div>
+      <div id="pdf-custom" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
+        <div><div class="settings-sub" style="margin-bottom:3px;">From</div><input type="date" class="inp" id="pdf-from" style="width:100%;"/></div>
+        <div><div class="settings-sub" style="margin-bottom:3px;">To</div><input type="date" class="inp" id="pdf-to" style="width:100%;"/></div>
+      </div>
+      <button class="btn" style="width:100%;background:#1a6b72;color:#fff;" onclick="generatePdfReport()">Generate PDF</button>
+      <div class="settings-sub">Week = last 7 days. Month = 1st of this month to today. Your phone's print screen opens: choose "Save as PDF".</div>
     </div>
     <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:8px;">
       <div class="settings-label">📤 Export Data</div>
@@ -606,7 +650,8 @@ body.dark-mode .wp-legend i.g{background:#30363d;}
   </div>
 </div>
 
-</div><script>
+</div>
+<div id="pdf-report"></div><script>
 'use strict';
 // ── STORAGE ───────────────────────────────────────────────────────
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
@@ -804,6 +849,134 @@ function migrateDailyData(){
 // ── EXPORT/IMPORT ─────────────────────────────────────────────────
 function exportData(){ const d={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); try{d[k]=JSON.parse(localStorage.getItem(k));}catch(e){d[k]=localStorage.getItem(k);} } const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=`planner-${dateKey(new Date())}.json`; a.click(); URL.revokeObjectURL(url); }
 function importData(input){ const f=input.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{ try{ const d=JSON.parse(e.target.result); Object.entries(d).forEach(([k,v])=>{ try{localStorage.setItem(k,JSON.stringify(v));}catch(err){} }); const s=document.getElementById('import-status'); s.textContent='✅ Imported! Reloading…'; s.style.display='block'; setTimeout(()=>location.reload(),1200); }catch(err){alert('Import failed: invalid JSON.');} }; r.readAsText(f); }
+
+
+// ── PDF REPORT ────────────────────────────────────────────────────
+let pdfRange='week';
+function setPdfRange(r){
+  pdfRange=r;
+  ['week','month','custom'].forEach(x=>{ const b=document.getElementById('pdf-r-'+x); if(!b) return; const on=x===r; b.style.background=on?'#1a6b72':'var(--cream)'; b.style.color=on?'#fff':'var(--navy)'; b.style.borderColor=on?'#1a6b72':'var(--border)'; });
+  const cu=document.getElementById('pdf-custom'); if(cu) cu.style.display=r==='custom'?'grid':'none';
+  if(r==='custom'){
+    const f=document.getElementById('pdf-from'), t=document.getElementById('pdf-to');
+    if(f&&!f.value) f.value=dateKey(new Date(TODAY.getFullYear(),TODAY.getMonth(),1));
+    if(t&&!t.value) t.value=dateKey(TODAY);
+  }
+}
+function pdfRangeDates(){
+  let start, end=new Date(TODAY);
+  if(pdfRange==='week'){ start=new Date(TODAY); start.setDate(start.getDate()-6); }
+  else if(pdfRange==='month'){ start=new Date(TODAY.getFullYear(),TODAY.getMonth(),1); }
+  else{
+    const f=document.getElementById('pdf-from').value, t=document.getElementById('pdf-to').value;
+    if(!f||!t) return {error:'Please pick both a From and a To date.'};
+    start=parseKey(f); end=parseKey(t);
+  }
+  if(end>TODAY) end=new Date(TODAY);
+  if(start>end) return {error:'The From date must be on or before the To date (and not in the future).'};
+  const n=Math.round((end-start)/864e5)+1;
+  if(n>366) return {error:'Please choose a range of 366 days or less.'};
+  return {start,end,n};
+}
+// reads any day's stored value directly, so it never depends on which day the calendar is showing
+function pdfGet(dk,key,def){
+  const pf=dk===dateKey(TODAY)?'':dk+'_';
+  try{ const v=localStorage.getItem(pf+key); return v!==null?JSON.parse(v):def; }catch(e){ return def; }
+}
+function generatePdfReport(){
+  const r=pdfRangeDates(); if(r.error){ alert(r.error); return; }
+  const PN=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+  const sunnahPrayers=PN.filter(p=>!NO_SUNNAH.includes(p));
+  const days=[]; for(let i=0;i<r.n;i++){ const d=new Date(r.start); d.setDate(d.getDate()+i); days.push({d,dk:dateKey(d)}); }
+  const fmtD=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const L={done:'✓',nosunnah:'✓*',late:'L',miss:'✗'};
+
+  let fardDone=0, onTime=0, sunnahDone=0, sunnahElig=0, complete=0, dhikrTotal=0;
+  const dhikrPeriod={}, qadaPeriod={}; PN.forEach(p=>qadaPeriod[p]=0);
+  const salahRows=[], dhikrRows=[], healthRows=[], fasts=[];
+  let waterTotal=0, coffeeTotal=0, teaTotal=0; const screenVals=[];
+
+  days.forEach(({d,dk})=>{
+    const sd=pdfGet(dk,'salahData',{});
+    const cls={}; let fd=0;
+    PN.forEach(p=>{
+      cls[p]=wpClass(sd,p);
+      if(sd[p+'_fard']===true){
+        fd++; fardDone++;
+        if(sd[p+'_ontime']===true) onTime++;
+        if(!NO_SUNNAH.includes(p)){ sunnahElig++; if(sd[p+'_sunnah']===true) sunnahDone++; }
+      }
+    });
+    if(fd===5) complete++;
+    salahRows.push({d,cls,fd});
+
+    const dh=pdfGet(dk,'dhikr',{}); let dayD=0;
+    TASBEEH_LIST.forEach(t=>{ const n=+dh[t.key]||0; dayD+=n; dhikrPeriod[t.key]=(dhikrPeriod[t.key]||0)+n; });
+    dhikrTotal+=dayD; dhikrRows.push({d,dayD});
+
+    const tq=pdfGet(dk,'todayQada',{}); PN.forEach(p=>{ qadaPeriod[p]+=(+tq[p]||0); });
+
+    const fm=pdfGet(dk,'fast_mon',false)===true, ft=pdfGet(dk,'fast_thu',false)===true;
+    if(fm||ft) fasts.push({d,label:(fm&&ft)?'Mon & Thu fast':fm?'Mon fast':'Thu fast'});
+
+    const water=Math.min(7,+pdfGet(dk,'water',0)||0)*500;
+    const cf=+pdfGet(dk,'caffeine',0)||0, te=+pdfGet(dk,'tea',0)||0;
+    const sc=pdfGet(dk,'screenTime',null);
+    waterTotal+=water; coffeeTotal+=cf; teaTotal+=te; if(sc!==null) screenVals.push(+sc);
+    healthRows.push({d,water,cf,te,sc});
+  });
+
+  const nDays=days.length, slots=nDays*5;
+  const consistency=slots?Math.round(fardDone/slots*100):0;
+  const onTimePct=fardDone?Math.round(onTime/fardDone*100):0;
+  const sunnahPct=sunnahElig?Math.round(sunnahDone/sunnahElig*100):0;
+  const madePeriod=PN.reduce((a,p)=>a+qadaPeriod[p],0);
+  const madeAll=getTotalMadeUp(), owed=getTotalQada(), remaining=Math.max(0,owed-madeAll);
+  const madeByPrayer=gLoad('qadaMadeUp',{});
+  const avgWater=Math.round(waterTotal/nDays);
+  const avgScreen=screenVals.length?(screenVals.reduce((a,b)=>a+b,0)/screenVals.length).toFixed(1):'–';
+  const rangeLabel={week:'Last 7 days',month:'This month (to date)',custom:'Custom range'}[pdfRange];
+
+  let H='';
+  H+=`<h1>Worship &amp; Health Report</h1>`;
+  H+=`<div class="sub">Shihab · ${fmtD(r.start)} ${r.start.getFullYear()} – ${fmtD(r.end)} ${r.end.getFullYear()} · ${rangeLabel}</div>`;
+  H+=`<div class="sub">Generated ${new Date().toLocaleDateString('en-GB')}</div>`;
+
+  const cards=[['Consistency',consistency+'%'],['Complete days',complete+' / '+nDays],['On time',onTimePct+'%'],['Sunnah',sunnahPct+'%'],
+               ['Tasbeeh',dhikrTotal.toLocaleString()],['Qada made',madePeriod],['Fasts',fasts.length],['Avg water / day',avgWater.toLocaleString()+' ml']];
+  H+=`<div class="cards">${cards.map(([a,b])=>`<div class="card2"><b>${b}</b>${a}</div>`).join('')}</div>`;
+
+  H+=`<h2>Salah</h2><table><tr><th class="l">Date</th>${PN.map(p=>`<th>${p}</th>`).join('')}<th>Fard</th></tr>`;
+  salahRows.forEach(x=>{ H+=`<tr><td class="l">${fmtD(x.d)}</td>${PN.map(p=>`<td><span class="pc ${x.cls[p]}">${L[x.cls[p]]}</span></td>`).join('')}<td>${x.fd}/5</td></tr>`; });
+  H+=`</table><div class="legend">✓ on time + sunnah &nbsp;·&nbsp; ✓* on time, no sunnah &nbsp;·&nbsp; L prayed late &nbsp;·&nbsp; ✗ missed. Asr has no sunnah.</div>`;
+
+  H+=`<h2>Qada</h2><table><tr><th class="l">Prayer</th><th>Made in period</th><th>Made so far</th></tr>`;
+  PN.forEach(p=>{ H+=`<tr><td class="l">${p}</td><td>${qadaPeriod[p]}</td><td>${(madeByPrayer[p]||0).toLocaleString()}</td></tr>`; });
+  H+=`</table><div class="sub">Total owed: ${owed.toLocaleString()} · Made up: ${madeAll.toLocaleString()} · Remaining: ${remaining.toLocaleString()}</div>`;
+
+  H+=`<h2>Fasting (Mon / Thu)</h2>`;
+  if(fasts.length){
+    H+=`<table><tr><th class="l">Date</th><th>Fast</th></tr>${fasts.map(f=>`<tr><td class="l">${fmtD(f.d)}</td><td>${f.label}</td></tr>`).join('')}</table>`;
+  } else H+=`<div class="sub">No fasts marked in this period.</div>`;
+
+  H+=`<h2>Tasbeeh / Dhikr</h2><table><tr><th class="l">Date</th><th>Total count</th></tr>${dhikrRows.map(x=>`<tr><td class="l">${fmtD(x.d)}</td><td>${x.dayD.toLocaleString()}</td></tr>`).join('')}</table>`;
+  H+=`<table style="margin-top:6px;"><tr><th class="l">Dhikr</th><th>Period total</th></tr>${TASBEEH_LIST.filter(t=>(dhikrPeriod[t.key]||0)>0).map(t=>`<tr><td class="l">${t.en}</td><td>${(dhikrPeriod[t.key]||0).toLocaleString()}</td></tr>`).join('')}<tr><th class="l">Total</th><th>${dhikrTotal.toLocaleString()}</th></tr></table>`;
+
+  H+=`<h2>Water, Coffee, Tea &amp; Screen Time</h2><table><tr><th class="l">Date</th><th>Water</th><th>Coffee</th><th>Tea</th><th>Screen limit</th></tr>`;
+  healthRows.forEach(x=>{ H+=`<tr><td class="l">${fmtD(x.d)}</td><td>${x.water.toLocaleString()} ml</td><td>${x.cf}</td><td>${x.te}</td><td>${x.sc===null?'–':x.sc+' hrs'}</td></tr>`; });
+  H+=`</table><div class="sub">Totals: water ${waterTotal.toLocaleString()} ml (avg ${avgWater.toLocaleString()} ml/day) · coffee ${coffeeTotal} · tea ${teaTotal} · average screen limit ${avgScreen}${avgScreen==='–'?'':' hrs'}.</div>`;
+  H+=`<div class="sub">Screen limit is the daily maximum you set in the Health tab, not a measured screen time.</div>`;
+
+  const rep=document.getElementById('pdf-report');
+  rep.innerHTML=H;
+  const prevTitle=document.title;
+  document.title='Worship-Report_'+dateKey(r.start)+'_to_'+dateKey(r.end);
+  const restore=()=>{ document.title=prevTitle; window.removeEventListener('afterprint',restore); };
+  window.addEventListener('afterprint',restore);
+  closeSettings();
+  setTimeout(()=>window.print(),250);
+}
+setPdfRange('week');
 
 // ── SETTINGS ──────────────────────────────────────────────────────
 function openSettings(){ document.getElementById('settings-modal').classList.remove('hidden'); document.getElementById('qada-start-input').value=gLoad('qadaStartDate','2016-12-18'); applyDarkModeToggleUI(); applyCloudToggleUI(gLoad('cloudSyncEnabled',false)); }
