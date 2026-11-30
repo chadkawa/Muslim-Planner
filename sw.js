@@ -1,4 +1,4 @@
-const CACHE_NAME = 'muslim-planner-v8';
+const CACHE_NAME = 'muslim-planner-v9';
 const CORE_ASSETS = [
   './',
   './index.html',

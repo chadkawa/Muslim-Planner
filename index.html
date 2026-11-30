@@ -158,6 +158,10 @@ body.dark-mode .wp-legend i.g{background:#30363d;}
 .pt-timer{display:inline-flex;align-items:center;gap:5px;justify-self:end;font-size:11px;font-variant-numeric:tabular-nums;letter-spacing:.2px;padding:3px 9px;border-radius:999px;white-space:nowrap;min-height:20px;}
 .pt-dot{width:6px;height:6px;border-radius:50%;display:none;flex-shrink:0;}
 
+/* ── PDF SETTINGS BUTTONS ── */
+.pdf-seg{background:transparent !important;color:inherit !important;border:1px solid var(--border) !important;}
+body .pdf-seg.on, body.dark-mode .pdf-seg.on{background:#1a6b72 !important;color:#fff !important;border-color:#22919b !important;}
+body .pdf-go, body.dark-mode .pdf-go{width:100%;background:#1a6b72 !important;color:#fff !important;border:none !important;}
 /* ── PDF REPORT ── */
 #pdf-report{display:none;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:#fff;}
 #pdf-report, #pdf-report *{color:#1b2535 !important;background-color:transparent;box-sizing:border-box;}
@@ -209,6 +213,10 @@ body.dark-mode .wp-legend i.g{background:#30363d;}
 #pdf-report .fasts{display:flex;flex-wrap:wrap;gap:8px;}
 #pdf-report .fchip{border:1px solid #cfe5e6;background:#f0f8f8 !important;border-radius:99px;padding:6px 14px;font-size:10px;font-weight:700;color:#1a6b72 !important;}
 #pdf-report .empty{font-size:10px;color:#6b7a8d !important;padding:10px 12px;border:1px dashed #cfd6e0;border-radius:12px;}
+#pdf-report .ayah{margin-top:18px;padding:18px 16px 14px;border-radius:14px;background:#fbf8ef !important;border:1px solid #efe4c4;text-align:center;page-break-inside:avoid;}
+#pdf-report .ayah .ar{font-family:'Amiri','Traditional Arabic','Scheherazade New',serif;font-size:21px;line-height:1.9;color:#a87f1f !important;direction:rtl;}
+#pdf-report .ayah .en{font-size:11px;color:#3d4a5c !important;margin-top:6px;font-style:italic;}
+#pdf-report .ayah .ref{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#8a96a6 !important;margin-top:6px;font-weight:700;}
 #pdf-report .foot{margin-top:16px;padding-top:8px;border-top:1px solid #e3e8ef;font-size:8.5px;color:#8a96a6 !important;display:flex;justify-content:space-between;}
 @media print{
   html,body{background:#fff !important;}
@@ -254,15 +262,15 @@ body.dark-mode .wp-legend i.g{background:#30363d;}
       <div class="settings-label">🖨️ Export PDF Report</div>
       <div class="settings-sub">Salah, qada, fasting, tasbeeh, water, coffee/tea and screen limit</div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
-        <button id="pdf-r-week" class="btn" style="border:1px solid var(--border);" onclick="setPdfRange('week')">Week</button>
-        <button id="pdf-r-month" class="btn" style="border:1px solid var(--border);" onclick="setPdfRange('month')">Month</button>
-        <button id="pdf-r-custom" class="btn" style="border:1px solid var(--border);" onclick="setPdfRange('custom')">Custom</button>
+        <button id="pdf-r-week" class="btn pdf-seg" onclick="setPdfRange('week')">Week</button>
+        <button id="pdf-r-month" class="btn pdf-seg" onclick="setPdfRange('month')">Month</button>
+        <button id="pdf-r-custom" class="btn pdf-seg" onclick="setPdfRange('custom')">Custom</button>
       </div>
       <div id="pdf-custom" style="display:none;grid-template-columns:1fr 1fr;gap:8px;">
         <div><div class="settings-sub" style="margin-bottom:3px;">From</div><input type="date" class="inp" id="pdf-from" style="width:100%;"/></div>
         <div><div class="settings-sub" style="margin-bottom:3px;">To</div><input type="date" class="inp" id="pdf-to" style="width:100%;"/></div>
       </div>
-      <button class="btn" style="width:100%;background:#1a6b72;color:#fff;" onclick="generatePdfReport()">Generate PDF</button>
+      <button class="btn pdf-go" onclick="generatePdfReport()">Generate PDF</button>
       <div class="settings-sub">Week = last 7 days. Month = 1st of this month to today. Your phone's print screen opens: choose "Save as PDF".</div>
     </div>
     <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:8px;">
@@ -884,11 +892,31 @@ function exportData(){ const d={}; for(let i=0;i<localStorage.length;i++){ const
 function importData(input){ const f=input.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{ try{ const d=JSON.parse(e.target.result); Object.entries(d).forEach(([k,v])=>{ try{localStorage.setItem(k,JSON.stringify(v));}catch(err){} }); const s=document.getElementById('import-status'); s.textContent='✅ Imported! Reloading…'; s.style.display='block'; setTimeout(()=>location.reload(),1200); }catch(err){alert('Import failed: invalid JSON.');} }; r.readAsText(f); }
 
 
+// ── AYAH ROTATION FOR PDF REPORT ──
+const PDF_AYAT=[
+ {ar:'إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ',en:'Indeed, prayer prohibits immorality and wrongdoing.',ref:'Al-Ankabut 29:45'},
+ {ar:'يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ',en:'O you who believe, seek help through patience and prayer. Indeed, Allah is with the patient.',ref:'Al-Baqarah 2:153'},
+ {ar:'فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا',en:'For indeed, with hardship will be ease. Indeed, with hardship will be ease.',ref:'Ash-Sharh 94:5-6'},
+ {ar:'لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا',en:'Allah does not burden a soul beyond that it can bear.',ref:'Al-Baqarah 2:286'},
+ {ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',en:'Verily, in the remembrance of Allah do hearts find rest.',ref:'Ar-Ra\'d 13:28'},
+ {ar:'فَاذْكُرُونِي أَذْكُرْكُمْ',en:'So remember Me; I will remember you.',ref:'Al-Baqarah 2:152'},
+ {ar:'إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ',en:'Indeed, good deeds do away with evil deeds.',ref:'Hud 11:114'},
+ {ar:'وَأَقِمِ الصَّلَاةَ لِذِكْرِي',en:'And establish prayer for My remembrance.',ref:'Taha 20:14'},
+ {ar:'وَاعْبُدْ رَبَّكَ حَتَّىٰ يَأْتِيَكَ الْيَقِينُ',en:'And worship your Lord until there comes to you the certainty.',ref:'Al-Hijr 15:99'},
+ {ar:'لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ',en:'If you are grateful, I will surely increase you.',ref:'Ibrahim 14:7'},
+ {ar:'وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ',en:'And when My servants ask you concerning Me, indeed I am near.',ref:'Al-Baqarah 2:186'},
+ {ar:'وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ',en:'And whoever relies upon Allah — then He is sufficient for him.',ref:'At-Talaq 65:3'}
+];
+let _lastAyah=-1;
+function pickAyah(){
+  let i; do{ i=Math.floor(Math.random()*PDF_AYAT.length); } while(PDF_AYAT.length>1 && i===_lastAyah);
+  _lastAyah=i; return PDF_AYAT[i];
+}
 // ── PDF REPORT ────────────────────────────────────────────────────
 let pdfRange='week';
 function setPdfRange(r){
   pdfRange=r;
-  ['week','month','custom'].forEach(x=>{ const b=document.getElementById('pdf-r-'+x); if(!b) return; const on=x===r; b.style.background=on?'#1a6b72':'var(--cream)'; b.style.color=on?'#fff':'var(--navy)'; b.style.borderColor=on?'#1a6b72':'var(--border)'; });
+  ['week','month','custom'].forEach(x=>{ const b=document.getElementById('pdf-r-'+x); if(b) b.classList.toggle('on',x===r); });
   const cu=document.getElementById('pdf-custom'); if(cu) cu.style.display=r==='custom'?'grid':'none';
   if(r==='custom'){
     const f=document.getElementById('pdf-from'), t=document.getElementById('pdf-to');
@@ -998,7 +1026,8 @@ function generatePdfReport(){
     ? `<div class="fasts">${fasts.map(f=>`<span class="fchip">${fmtD(f.d)} · ${f.label}</span>`).join('')}</div>`
     : `<div class="empty">No fasts marked in this period.</div>`;
 
-  H+=`<div class="foot"><span>Shihab · Islamic Daily Planner</span><span>May Allah accept our worship</span></div>`;
+  const ay=pickAyah();
+  H+=`<div class="ayah"><div class="ar">${ay.ar}</div><div class="en">“${ay.en}”</div><div class="ref">— ${ay.ref}</div></div>`;
 
   const rep=document.getElementById('pdf-report');
   rep.innerHTML=H;
